@@ -217,7 +217,6 @@ All results are written to `evaluation/results/`.
 - Chunking: compare chapter and subsection retrieval results.
 
 Answer fact coverage is an automated scoring proxy.
-Review borderline results manually before final submission.
 
 ## Production hardening before rollout
 
