@@ -8,7 +8,7 @@ class Settings(BaseSettings):
     openai_model: str = "gpt-4o-mini"
     lm_studio_base_url: str = "http://localhost:8002/v1"
     lm_studio_model: str = "prism-ml/bonsai-27b"
-    lm_studio_api_key: str = "sk-lm-Wn7coSBa:9hPLN1VfyboNGU2Y8Eox"
+    lm_studio_api_key: str = "sk-lm-dev"
 
     llm_timeout: int = 15
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"

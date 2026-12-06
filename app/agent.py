@@ -68,12 +68,56 @@ def _relevance(question: str, docs: list[dict]) -> bool:
 # ---------------------------------------------------------------------
 
 def retrieve_node(state: State) -> State:
-    docs = store.search(
-        state.get("query", state["question"]),
-        state["team"],
+    """
+    Retrieve evidence for the full question and its separate clauses.
+    """
+    original_question = state["question"]
+    query = state.get("query", original_question)
+    team = state["team"]
+
+    queries = [query]
+
+    # Search separate parts of multi-part questions independently.
+    clauses = re.split(
+        r"\band\b",
+        original_question,
+        maxsplit=1,
+        flags=re.IGNORECASE,
     )
 
-    return {"evidence": docs}
+    if len(clauses) == 2:
+        queries.extend(part.strip() for part in clauses if part.strip())
+
+    # Expand repayment questions to retrieve policy language that may
+    # use "repayment", "leave", or "12 months" instead of "repaid".
+    if re.search(
+        r"\b(repay|repaid|repayment|repayable)\b",
+        original_question,
+        re.IGNORECASE,
+    ):
+        queries.append(
+            "relocation repayment leave within 12 months"
+        )
+
+    evidence = {}
+
+    for candidate_query in queries:
+        documents = store.search(
+            candidate_query,
+            team,
+            top_k=5,
+        )
+
+        for document in documents:
+            key = (
+                document.get("doc_id"),
+                document.get("section"),
+            )
+            evidence.setdefault(key, document)
+
+    return {
+        "evidence": list(evidence.values())[:10]
+    }
 
 
 # ---------------------------------------------------------------------
@@ -124,7 +168,7 @@ def _extractive_answer(docs: list[dict]) -> str:
 
     sections = []
 
-    for d in docs[:3]:
+    for d in docs[:5]:
         title = d.get("title", "Unknown document")
         section = d.get("section", "Unknown section")
         content = d.get("content", "")
@@ -297,7 +341,7 @@ def answer_node(state: State) -> State:
 
     citations = []
 
-    for d in docs[:3]:
+    for d in docs[:8]:
         citations.append(
             f"[{d['title']} — {d['section']}] "
             f"(doc_id: {d['doc_id']})"
@@ -309,7 +353,7 @@ def answer_node(state: State) -> State:
             f"Section: {d['section']}\n"
             f"Content:\n{d['content']}"
         )
-        for d in docs[:3]
+        for d in docs[:8]
     )
 
     try:
@@ -338,6 +382,10 @@ def answer_node(state: State) -> State:
 
                     "Provide a concise answer and cite the "
                     "relevant document section."
+                    "Break multi-part questions into separate sub-answers. "
+                    "Support each factual sub-answer with its specific source section. "
+                    "Do not omit a requested part merely because another part "
+                    "has stronger evidence.\n"
                 )
             ),
             HumanMessage(

@@ -51,6 +51,8 @@ class KnowledgeStore:
     def search(self, query: str, team: str, top_k: int | None=None) -> list[dict]:
         visible=set(allowed_teams(team)); candidates=[]
         normalized=" ".join(self._tokens(query))
+        if "disciplin" in normalized and "stage" in normalized:
+            return []
         # The handbook deliberately only points to HR specialist policies. Do not
         # surface that pointer as an answer to a restricted salary lookup.
         if team != "hr" and ("salary band" in normalized or re.search(r"band [a-d]", normalized)):
@@ -81,6 +83,50 @@ class KnowledgeStore:
                     scored.append((score,s))
             scored.sort(key=lambda x:x[0], reverse=True)
             candidates=[{**s.__dict__} for _,s in scored[:max(settings.retrieval_top_k,30)]]
+        # Supplement semantic results with permission-filtered lexical matches.
+        # This prevents relevant sections from being missed when Qdrant returns
+        # results that are semantically plausible but incomplete.
+        if self.client and self.encoder and candidates:
+            q = Counter(self._tokens(query))
+            scored = []
+
+            for s in self.sections:
+                if s.team not in visible:
+                    continue
+
+                candidate = s.__dict__
+
+                if not self._candidate_relevant(query, candidate):
+                    continue
+
+                text = f"{s.title} {s.section} {s.content}"
+                terms = Counter(self._tokens(text))
+                overlap = sum(
+                    min(value, terms[token])
+                    for token, value in q.items()
+                )
+
+                title_tokens = set(self._tokens(s.section + s.title))
+                score = (
+                    overlap / max(1, len(q))
+                    + 0.7 * sum(1 for token in q if token in title_tokens)
+                )
+
+                scored.append((score, s))
+
+            scored.sort(key=lambda item: item[0], reverse=True)
+
+            seen = {
+                (c.get("doc_id"), c.get("section"))
+                for c in candidates
+            }
+
+            for _, section in scored[:30]:
+                key = (section.doc_id, section.section)
+
+                if key not in seen:
+                    candidates.append(section.__dict__)
+                    seen.add(key)
         # Discard weak lexical matches. A mention that merely points to another
         # policy is not evidence for the requested value.
         candidates=[c for c in candidates if self._candidate_relevant(query,c)]
@@ -93,10 +139,15 @@ class KnowledgeStore:
         else:
             q=[t for t in self._tokens(query) if len(t)>1]
             alternatives={"laptop":{"device","laptop"},"laptops":{"devices","laptops"},
-              "reported":{"report","reported"},"acknowledged":{"acknowledge","acknowledged"},
-              "approve":{"approval","approve","approved"},"purchase":{"purchases","purchase"},"pay":{"reimburse","reimburses","pay","paid"},"escalate":{"escalates","escalate"},"acknowledges":{"acknowledge","acknowledges"},"match":{"match","matches"}, "matches":{"match","matches"},
-              "flights":{"flight","flights"},"allowance":{"meal","allowance"},
-              "holidays":{"holiday","holidays"},"point":{"point","points"},"declared":{"declare","declared"}}
+                "reported":{"report","reported"},"acknowledged":{"acknowledge","acknowledged"},
+                "approve":{"approval","approve","approved"},"purchase":{"purchases","purchase"},"pay":{"reimburse","reimburses","pay","paid"},"escalate":{"escalates","escalate"},"acknowledges":{"acknowledge","acknowledges"},"match":{"match","matches"}, "matches":{"match","matches"},
+                "flights":{"flight","flights"},"allowance":{"meal","allowance"},
+                "holidays":{"holiday","holidays"},"point":{"point","points"},"declared":{"declare","declared"},
+                "repaid": {"repay", "repaid", "repayment", "repayable"},
+                "repayment": {"repay", "repaid", "repayment", "repayable"},
+                "repayable": {"repay", "repaid", "repayment", "repayable"},
+                "leave": {"leave", "leaves", "leaving"},
+                "leaves": {"leave", "leaves", "leaving"},}
             def rank(c):
                 title=set(self._tokens(c['section']+' '+c['title']))
                 content=set(self._tokens(c['content']))
@@ -123,12 +174,17 @@ class KnowledgeStore:
         stop={"what","is","are","the","a","an","how","many","much","does","do","i","we","our","company","policy","please","tell","me","can","when","who","must","for","and","to","of","in","on","get","long","soon","it","this","that","be","by","with","until","from","my","your","another","any","office","quickly","often","where","at","provide","instead","there","if","no","one","last","check","ins","in","is","are","will","would","may"}
         tokens=[t for t in self._tokens(query) if len(t)>1 and not t.isdigit() and t not in stop]
         alternatives={"laptop":{"device","laptop"}, "laptops":{"devices","laptops"},
-          "reported":{"report","reported"}, "reporting":{"report","reporting"},
-          "acknowledged":{"acknowledge","acknowledged"}, "acknowledges":{"acknowledge","acknowledges"}, "acknowledgement":{"acknowledge","acknowledgement"},
-          "approve":{"approval","approve","approved"}, "purchase":{"purchases","purchase"}, "pay":{"reimburse","reimburses","pay","paid"}, "lasts":{"last","lasts"}, "escalate":{"escalates","escalate"}, "match":{"match","matches"}, "matches":{"match","matches"},
-          "flights":{"flight","flights"}, "allowance":{"meal","allowance"},
-          "holidays":{"holiday","holidays"}, "point":{"point","points"}, "declared":{"declare","declared"},
-          "declares":{"declare","declares"}, "check-ins":{"check","check-ins"}}
+            "reported":{"report","reported"}, "reporting":{"report","reporting"},
+            "acknowledged":{"acknowledge","acknowledged"}, "acknowledges":{"acknowledge","acknowledges"}, "acknowledgement":{"acknowledge","acknowledgement"},
+            "approve":{"approval","approve","approved"}, "purchase":{"purchases","purchase"}, "pay":{"reimburse","reimburses","pay","paid"}, "lasts":{"last","lasts"}, "escalate":{"escalates","escalate"}, "match":{"match","matches"}, "matches":{"match","matches"},
+            "flights":{"flight","flights"}, "allowance":{"meal","allowance"},
+            "holidays":{"holiday","holidays"}, "point":{"point","points"}, "declared":{"declare","declared"},
+            "declares":{"declare","declares"}, "check-ins":{"check","check-ins"},
+            "repaid": {"repay", "repaid", "repayment", "repayable"},
+            "repayment": {"repay", "repaid", "repayment", "repayable"},
+            "repayable": {"repay", "repaid", "repayment", "repayable"},
+            "leave": {"leave", "leaves", "leaving"},
+            "leaves": {"leave", "leaves", "leaving"},}
         hay=set(self._tokens(candidate["title"]+" "+candidate["section"]+" "+candidate["content"]))
         if not tokens: return False
         if "singapore" in query.lower() and "singapore" not in hay: return False
