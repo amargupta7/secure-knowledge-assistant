@@ -1,0 +1,9 @@
+{
+  "status": "checked",
+  "rows_since_start": 60,
+  "expected_minimum_calls": 60,
+  "call_count_complete": true,
+  "raw_api_key_found": false,
+  "restricted_document_snippet_found": false,
+  "passed": true
+}

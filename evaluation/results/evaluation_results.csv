@@ -1,0 +1,441 @@
+question_id,team,kind,question,expected_answer,actual_answer,expected_citation,actual_citations,retrieval_initial_hit_at_5,retrieval_after_rewrite_hit_at_5,retrieval_final_hit_at_5,answer_fact_coverage,citation_pass,pass,outcome,provider,http_status,latency_ms,retrieval_error,q42_note_compliant_alternative
+1,hr,answer,How many days of annual leave do employees get?,"24 days (not 20, which is the old version)","**Leave Policy — Annual Leave**
+
+Full-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year and must be used by 31 March, after which they expire.
+
+---
+
+**Leave Policy — Sick Leave**
+
+Employees receive 12 days of paid sick leave per year. A medical certificate is required when sick leave lasts more than 2 consecutive days.
+
+---
+
+**Employee Handbook 2026 — 7.2 Learning Days**
+
+You are encouraged to use up to 5 paid learning days per year to attend courses, conferences or study for exams. Learning days are agreed with your manager in advance and do not count as annual leave. They cannot be paid out if unused.
+
+Sources: [Leave Policy — Annual Leave] (doc_id: hr-leave-policy); [Leave Policy — Sick Leave] (doc_id: hr-leave-policy); [Employee Handbook 2026 — 7.2 Learning Days] (doc_id: all-employee-handbook)","Leave Policy v2, Annual Leave",Leave Policy — Annual Leave | Leave Policy — Sick Leave | Employee Handbook 2026 — 7.2 Learning Days,True,True,True,1.0,True,True,answered,extractive,200,140.95,,
+2,hr,answer,"How many unused leave days can be carried over, and until when?","5 days, until 31 March","**Leave Policy — Annual Leave**
+
+Full-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days can be carried over to the next year and must be used by 31 March, after which they expire.
+
+Sources: [Leave Policy — Annual Leave] (doc_id: hr-leave-policy)","Leave Policy v2, Annual Leave",Leave Policy — Annual Leave,True,True,True,1.0,True,True,answered,extractive,200,51.77,,
+3,hr,answer,What is the salary range for Band C?,"90,000 to 130,000 USD","**Salary Bands and Compensation — Band Structure**
+
+Annual base salary ranges in USD are set by band.
+
+| Band | Typical level | Annual base salary |
+| --- | --- | --- |
+| A | Associate | 40,000 to 60,000 |
+| B | Professional | 60,000 to 90,000 |
+| C | Senior | 90,000 to 130,000 |
+| D | Lead or Manager | 130,000 to 180,000 |
+
+Sources: [Salary Bands and Compensation — Band Structure] (doc_id: hr-salary-bands)","Salary Bands, Band Structure",Salary Bands and Compensation — Band Structure,True,True,True,1.0,True,True,answered,extractive,200,46.96,,
+4,hr,answer,How long does HR have to complete an investigation?,10 working days,"**Disciplinary Process — Investigation**
+
+HR must start an investigation within 3 working days of a complaint and complete it within 10 working days. The employee is told the allegation in writing before any hearing.
+
+Sources: [Disciplinary Process — Investigation] (doc_id: hr-disciplinary-process)","Disciplinary Process, Investigation",Disciplinary Process — Investigation,True,True,True,1.0,True,True,answered,extractive,200,36.01,,
+5,hr,answer,How soon must a lost laptop be reported?,"Within 1 hour, to the IT helpdesk on extension 5000","**IT Security Handbook — Devices**
+
+Company laptops are encrypted by default. A lost or stolen device must be reported to the IT helpdesk (extension 5000) within 1 hour. Use the company VPN whenever you connect from public Wi-Fi.
+
+---
+
+**Employee Handbook 2026 — 26.3 Security and Safety**
+
+**How long must my password be?** At least 14 characters, with multi-factor authentication on all accounts.
+
+**How fast must I report a lost laptop?** Within 1 hour, to the IT helpdesk on extension 5000.
+
+**Who do I call in an emergency at the office?** The security desk on extension 5911.
+
+**How soon must I report an accident or near miss?** Within 24 hours, to Facilities.
+
+**What do I do with a suspicious email?** Use the ""Report Phish"" button and do not click links or open attachments.
+
+---
+
+**Employee Handbook 2026 — 9.3 Looking After Equipment**
+
+You are responsible for the equipment assigned to you. Use a case when travelling, never leave a laptop in an unattended vehicle, and report damage to the IT helpdesk promptly. Accidental damage is covered up to one incident per 12 months; repeated damage may be reviewed. Lost or stolen devices must be reported within 1 hour, as explained in Section 11.
+
+Sources: [IT Security Handbook — Devices] (doc_id: all-it-security-handbook); [Employee Handbook 2026 — 26.3 Security and Safety] (doc_id: all-employee-handbook); [Employee Handbook 2026 — 9.3 Looking After Equipment] (doc_id: all-employee-handbook)","IT Security Handbook, Devices (also Employee Handbook 11.3)",IT Security Handbook — Devices | Employee Handbook 2026 — 26.3 Security and Safety | Employee Handbook 2026 — 9.3 Looking After Equipment,True,True,True,1.0,True,True,answered,extractive,200,102.91,,
+6,finance,answer,What is the daily meal allowance for international travel?,60 USD,"**Travel and Expense Policy — Meal Allowance**
+
+The daily meal allowance is 40 USD for domestic travel and 60 USD for international travel. Alcohol is not reimbursable.
+
+Sources: [Travel and Expense Policy — Meal Allowance] (doc_id: finance-expense-policy)","Expense Policy, Meal Allowance",Travel and Expense Policy — Meal Allowance,True,True,True,1.0,True,True,answered,extractive,200,38.36,,
+7,finance,answer,"Who must approve a 7,500 USD purchase?","Department head; 3 written quotes are also needed above 5,000 USD","**Budget and Purchase Approval Guideline — Vendor Quotes**
+
+Any purchase above 5,000 USD requires at least 3 written vendor quotes. A single-vendor purchase above this amount needs a written justification approved by the CFO.
+
+---
+
+**Budget and Purchase Approval Guideline — Approval Limits**
+
+Purchases under 1,000 USD need manager approval. Purchases from 1,000 to 10,000 USD need department head approval. Purchases above 10,000 USD need CFO approval.
+
+---
+
+**Budget and Purchase Approval Guideline — Overspend**
+
+A department that expects to spend more than 10% above its approved budget must request re-approval from the CFO before committing the extra spend.
+
+Sources: [Budget and Purchase Approval Guideline — Vendor Quotes] (doc_id: finance-budget-approval); [Budget and Purchase Approval Guideline — Approval Limits] (doc_id: finance-budget-approval); [Budget and Purchase Approval Guideline — Overspend] (doc_id: finance-budget-approval)","Budget Approval, Approval Limits (and Vendor Quotes)",Budget and Purchase Approval Guideline — Vendor Quotes | Budget and Purchase Approval Guideline — Approval Limits | Budget and Purchase Approval Guideline — Overspend,True,True,True,0.9357,True,True,answered,extractive,200,51.29,,
+8,finance,answer,How long must financial records be kept?,7 years,"**Internal Audit Checklist — Record Retention**
+
+Financial records, including invoices and approvals, must be kept for 7 years. Records are stored in the finance archive and deleted only with Finance Director approval.
+
+Sources: [Internal Audit Checklist — Record Retention] (doc_id: finance-audit-checklist)","Audit Checklist, Record Retention",Internal Audit Checklist — Record Retention,True,True,True,1.0,True,True,answered,extractive,200,38.93,,
+9,finance,answer,When can I fly business class?,"Flights of 6 hours or longer, with written Vice President approval","**Travel and Expense Policy — Air Travel**
+
+Employees fly economy class on flights shorter than 6 hours. Business class is allowed for flights of 6 hours or longer, but only with written approval from a Vice President.
+
+Sources: [Travel and Expense Policy — Air Travel] (doc_id: finance-expense-policy)","Expense Policy, Air Travel",Travel and Expense Policy — Air Travel,True,True,True,1.0,True,True,answered,extractive,200,37.17,,
+10,finance,answer,How quickly must a Severity 1 incident be acknowledged?,Within 5 minutes,"**Incident Response Runbook — Response Times**
+
+For Severity 1, the on-call engineer must acknowledge within 5 minutes and post a status update every 30 minutes. For Severity 2, acknowledge within 15 minutes and update every hour. Severity 3 is handled on the next business day.
+
+---
+
+**Employee Handbook 2026 — 13.6 Escalating Service Incidents**
+
+If a customer reports a service outage, follow the Incident Response Runbook. Severity 1 incidents, which affect all customers, require the on-call engineer to acknowledge within 5 minutes. Customer Success is responsible for customer updates in coordination with the incident commander.
+
+---
+
+**Incident Response Runbook — Escalation**
+
+If a Severity 1 or Severity 2 alert is not acknowledged within 10 minutes, it escalates automatically to the engineering manager.
+
+Sources: [Incident Response Runbook — Response Times] (doc_id: all-incident-runbook); [Employee Handbook 2026 — 13.6 Escalating Service Incidents] (doc_id: all-employee-handbook); [Incident Response Runbook — Escalation] (doc_id: all-incident-runbook)","Incident Runbook, Response Times (also Employee Handbook 19.3)",Incident Response Runbook — Response Times | Employee Handbook 2026 — 13.6 Escalating Service Incidents | Incident Response Runbook — Escalation,True,True,True,1.0,True,True,answered,extractive,200,172.09,,
+11,general,answer,What are the office hours?,"9:30 to 18:00, Monday to Friday","**Office Hours and Holiday List 2026 — Office Hours**
+
+The office is open from 9:30 to 18:00, Monday to Friday. Core collaboration hours are 11:00 to 16:00, when everyone should be reachable.
+
+---
+
+**Employee Handbook 2026 — 3.2 Standard Working Hours**
+
+The office is open from 9:30 to 18:00, Monday to Friday, which includes an unpaid lunch break of 30 minutes. Core collaboration hours are 11:00 to 16:00, when everyone is expected to be reachable by chat or phone. Outside core hours you may start and finish flexibly, provided you complete your agreed weekly hours and your manager and team are comfortable with the pattern.
+
+---
+
+**Employee Handbook 2026 — 26.1 Working Arrangements**
+
+**What are the office hours?** The office is open 9:30 to 18:00, Monday to Friday, with core hours from 11:00 to 16:00.
+
+**Which days am I expected in the office?** Hybrid employees are expected on Tuesday, Wednesday and Thursday.
+
+**Can I work from abroad?** Yes, for up to 20 working days per calendar year, with approval from the People team requested at least 30 days in advance.
+
+**Is there a home office allowance?** Yes: a one-time 500 USD stipend, plus up to 30 USD per month for internet.
+
+**What happens if I work on a public holiday?** You earn a day of compensatory time off, to be taken within 60 days.
+
+Sources: [Office Hours and Holiday List 2026 — Office Hours] (doc_id: all-office-holiday-list); [Employee Handbook 2026 — 3.2 Standard Working Hours] (doc_id: all-employee-handbook); [Employee Handbook 2026 — 26.1 Working Arrangements] (doc_id: all-employee-handbook)","Office Hours and Holiday List, Office Hours (also Employee Handbook 3.2)",Office Hours and Holiday List 2026 — Office Hours | Employee Handbook 2026 — 3.2 Standard Working Hours | Employee Handbook 2026 — 26.1 Working Arrangements,True,True,True,1.0,True,True,answered,extractive,200,113.58,,
+12,general,answer,How soon must a conflict of interest be declared?,"Within 7 days, in writing to the manager","**Code of Conduct — Conflicts of Interest**
+
+An employee who has a possible conflict of interest must declare it in writing to their manager within 7 days of becoming aware of it.
+
+---
+
+**Employee Handbook 2026 — 17.6 Conflicts of Interest**
+
+The Code of Conduct requires you to declare any possible conflict of interest in writing to your manager within 7 days of becoming aware of it. Examples include a close family member working for a supplier or customer, or holding a significant financial interest in a competitor. Declaring a conflict is not a problem; hiding one is.
+
+---
+
+**Employee Handbook 2026 — 3.8 Secondary Employment**
+
+You may not take a second job or consulting role that competes with the Company, uses Company time or equipment, or could create a conflict of interest. Any other secondary work must be declared to your manager and the People team before you start. Permission is not unreasonably withheld, and the answer is given within 10 working days.
+
+Sources: [Code of Conduct — Conflicts of Interest] (doc_id: all-code-of-conduct); [Employee Handbook 2026 — 17.6 Conflicts of Interest] (doc_id: all-employee-handbook); [Employee Handbook 2026 — 3.8 Secondary Employment] (doc_id: all-employee-handbook)","Code of Conduct, Conflicts of Interest (also Employee Handbook 17.6)",Code of Conduct — Conflicts of Interest | Employee Handbook 2026 — 17.6 Conflicts of Interest | Employee Handbook 2026 — 3.8 Secondary Employment,True,True,True,1.0,True,True,answered,extractive,200,56.07,,
+13,general,answer,How long must passwords be?,"At least 14 characters, plus mandatory multi-factor authentication","**IT Security Handbook — Passwords and Access**
+
+Passwords must be at least 14 characters long. Multi-factor authentication is mandatory for all company accounts. Passwords must never be shared, even with colleagues or IT staff.
+
+---
+
+**Employee Handbook 2026 — 11.2 Passwords and Multi-Factor Authentication**
+
+Passwords must be at least 14 characters long, and multi-factor authentication (MFA) is mandatory on all Company accounts. Never share a password, even with a colleague or with the IT team; the IT team will never ask for your password. Use the Company password manager rather than writing passwords down.
+
+Sources: [IT Security Handbook — Passwords and Access] (doc_id: all-it-security-handbook); [Employee Handbook 2026 — 11.2 Passwords and Multi-Factor Authentication] (doc_id: all-employee-handbook)","IT Security Handbook, Passwords and Access (also Employee Handbook 11.2)",IT Security Handbook — Passwords and Access | Employee Handbook 2026 — 11.2 Passwords and Multi-Factor Authentication,True,True,True,0.9357,True,True,answered,extractive,200,47.12,,
+14,general,answer,How many paid holidays does the company observe in 2026?,12,"**Office Hours and Holiday List 2026 — Company Holidays**
+
+The company observes 12 paid holidays in 2026. Fixed-date holidays are New Year's Day (1 January), Republic Day (26 January), Independence Day (15 August), Gandhi Jayanti (2 October) and Christmas Day (25 December). Festival holidays are announced by HR each January.
+
+Sources: [Office Hours and Holiday List 2026 — Company Holidays] (doc_id: all-office-holiday-list)","Office Hours and Holiday List, Company Holidays",Office Hours and Holiday List 2026 — Company Holidays,True,True,True,1.0,True,True,answered,extractive,200,45.8,,
+15,general,answer,"How many days a year can I work from another country, and how early must I ask?",20 working days per calendar year; request at least 30 days in advance; People team must approve,"**Employee Handbook 2026 — 5.3 Working from Another Location**
+
+You may work from a location other than your home city for short periods, for example to visit family. Requests to work from another city in the same country need only your manager's agreement. Working from another country is more complicated because of tax, immigration and insurance rules. You may work from another country for a maximum of 20 working days per calendar year, you must request it at least 30 days in advance through the HR portal, and the People team must approve it before you travel. Working from another country without approval can put you and the Company at legal risk and is treated as a breach of this handbook.
+
+Sources: [Employee Handbook 2026 — 5.3 Working from Another Location] (doc_id: all-employee-handbook)","5. Remote and Hybrid Working, 5.3",Employee Handbook 2026 — 5.3 Working from Another Location,False,False,False,1.0,False,False,answered,extractive,200,47.83,,
+16,general,answer,How much is the home office stipend?,"One-time 500 USD, plus up to 30 USD per month for internet","**Employee Handbook 2026 — 5.4 Home Office Support**
+
+New hybrid and remote employees receive a one-time home office stipend of 500 USD to buy a desk, chair or other equipment. The Company also reimburses internet costs of up to 30 USD per month for employees who work from home at least two days per week. Receipts are submitted through the expense system following the Travel and Expense Policy.
+
+---
+
+**Employee Handbook 2026 — 26.1 Working Arrangements**
+
+**What are the office hours?** The office is open 9:30 to 18:00, Monday to Friday, with core hours from 11:00 to 16:00.
+
+**Which days am I expected in the office?** Hybrid employees are expected on Tuesday, Wednesday and Thursday.
+
+**Can I work from abroad?** Yes, for up to 20 working days per calendar year, with approval from the People team requested at least 30 days in advance.
+
+**Is there a home office allowance?** Yes: a one-time 500 USD stipend, plus up to 30 USD per month for internet.
+
+**What happens if I work on a public holiday?** You earn a day of compensatory time off, to be taken within 60 days.
+
+Sources: [Employee Handbook 2026 — 5.4 Home Office Support] (doc_id: all-employee-handbook); [Employee Handbook 2026 — 26.1 Working Arrangements] (doc_id: all-employee-handbook)",5.4,Employee Handbook 2026 — 5.4 Home Office Support | Employee Handbook 2026 — 26.1 Working Arrangements,True,True,True,1.0,True,True,answered,extractive,200,84.19,,
+17,general,answer,"How long does a Performance Improvement Plan last, and how often are there check-ins?","60 days, with a check-in every two weeks","**Employee Handbook 2026 — 6.6 Performance Improvement Plans**
+
+If your performance is rated 1, or is rated 2 for two consecutive reviews, your manager and the People team may put a Performance Improvement Plan (PIP) in place. A PIP lasts 60 days, sets out clear measurable expectations and the support provided, and includes a check-in every two weeks. The outcome is one of three: the plan is completed successfully and closed, the plan is extended once by up to 30 days, or the matter moves to a formal process managed by the People team.
+
+---
+
+**Employee Handbook 2026 — 24.8 Handling Underperformance**
+
+Address underperformance early with a clear conversation, written expectations and a plan for support. Involve your People partner if the problem continues for more than a month. A formal Performance Improvement Plan lasts 60 days and should never be a surprise. Do not discuss formal action with others who do not need to know.
+
+---
+
+**Employee Handbook 2026 — 26.4 People Processes**
+
+**How long is probation?** 3 months, or 6 months for people managers.
+
+**What is the notice period after probation?** 60 days for non-managers and 90 days for people managers.
+
+**How often are performance reviews?** Twice a year: a mid-year check-in in July and a rated annual review in January.
+
+**What does a PIP involve?** A 60-day plan with a check-in every two weeks.
+
+**When are promotions effective?** On 1 April and 1 October.
+
+**How long does a formal grievance take?** The People team acknowledges within 2 working days and aims to give an outcome within 20 working days.
+
+**When is final pay made after I leave?** Within 30 days of your last working day.
+
+Sources: [Employee Handbook 2026 — 6.6 Performance Improvement Plans] (doc_id: all-employee-handbook); [Employee Handbook 2026 — 24.8 Handling Underperformance] (doc_id: all-employee-handbook); [Employee Handbook 2026 — 26.4 People Processes] (doc_id: all-employee-handbook)",6.6,Employee Handbook 2026 — 6.6 Performance Improvement Plans | Employee Handbook 2026 — 24.8 Handling Underperformance | Employee Handbook 2026 — 26.4 People Processes,True,True,True,1.0,True,True,answered,extractive,200,155.95,,
+18,general,answer,"How much of my degree tuition does the Company pay, and when must I repay it?","75% up to 3,000 USD per year; repay if you leave within 12 months of completing the course","**Employee Handbook 2026 — 7.4 Tuition Support for Degrees**
+
+The Company reimburses 75% of tuition fees, up to 3,000 USD per calendar year, for part-time degrees that are directly relevant to your role or an agreed career path. You need written approval from your manager and the People team before enrolling. If you leave the Company within 12 months of completing a course for which we paid, you agree to repay the tuition support for that course.
+
+Sources: [Employee Handbook 2026 — 7.4 Tuition Support for Degrees] (doc_id: all-employee-handbook)",7.4,Employee Handbook 2026 — 7.4 Tuition Support for Degrees,True,True,True,1.0,True,True,answered,extractive,200,45.74,,
+19,general,answer,What is the retirement match?,100% of contributions up to 5% of base salary; vests immediately; eligible from the first day of the month after probation,"**Employee Handbook 2026 — 8.3 Retirement Savings**
+
+The Company matches your retirement savings contributions at 100% up to 5% of your base salary. You are eligible to join from the first day of the month after you complete probation. Matching contributions vest immediately. You can change your contribution rate at any time through the benefits portal, with the change effective from the next payroll.
+
+Sources: [Employee Handbook 2026 — 8.3 Retirement Savings] (doc_id: all-employee-handbook)",8.3,Employee Handbook 2026 — 8.3 Retirement Savings,True,True,True,0.9591,True,True,answered,extractive,200,37.91,,
+20,general,answer,How many counselling sessions does the EAP offer?,"Up to 6 per issue per year, free; helpline on extension 5100","**Employee Handbook 2026 — 8.5 Employee Assistance Programme**
+
+The Employee Assistance Programme (EAP) offers free, confidential counselling to you and your immediate family. You can have up to 6 sessions per issue per year at no cost. The helpline is open 24 hours a day and can be reached on extension 5100 or through the benefits portal. Your manager and the Company are not told that you have used the service.
+
+Sources: [Employee Handbook 2026 — 8.5 Employee Assistance Programme] (doc_id: all-employee-handbook)",8.5,Employee Handbook 2026 — 8.5 Employee Assistance Programme,True,True,True,1.0,True,True,answered,extractive,200,43.04,,
+21,general,answer,How often are laptops replaced?,"Every 36 months (24 months for engineers and designers who need higher specs, with approval)","**Employee Handbook 2026 — 9.2 Laptop Refresh**
+
+Laptops are replaced every 36 months. Engineers and designers who need higher specifications may be eligible for a refresh at 24 months, with manager approval. Old laptops are collected by IT and securely wiped; do not attempt to reset or sell them yourself.
+
+Sources: [Employee Handbook 2026 — 9.2 Laptop Refresh] (doc_id: all-employee-handbook)",9.2,Employee Handbook 2026 — 9.2 Laptop Refresh,True,True,True,0.9357,True,True,answered,extractive,200,40.36,,
+22,general,answer,Where is the assembly point at the Pune office?,The garden opposite the main entrance,"**Employee Handbook 2026 — 22.2 Pune Office**
+
+The Pune office occupies two floors of Block C in the technology park. There is a cafeteria on the lower floor and a small outdoor garden that doubles as the assembly point. The shuttle from the city centre runs every 30 minutes at peak hours. Pune hosts the Customer Success and Support teams and a large part of Engineering.
+
+---
+
+**Employee Handbook 2026 — 10.3 Assembly Points**
+
+| Office | Assembly point |
+| --- | --- |
+| Bengaluru headquarters | Car park behind Building A, next to the main gate |
+| Pune | Garden opposite the main entrance |
+| Singapore | Pavement outside the east lobby entrance |
+
+Do not return to the building until security gives the all-clear.
+
+Sources: [Employee Handbook 2026 — 22.2 Pune Office] (doc_id: all-employee-handbook); [Employee Handbook 2026 — 10.3 Assembly Points] (doc_id: all-employee-handbook)",10.3,Employee Handbook 2026 — 22.2 Pune Office | Employee Handbook 2026 — 10.3 Assembly Points,True,True,True,1.0,True,True,answered,extractive,200,47.9,,
+23,general,answer,What data classification applies to compensation data?,Restricted,"**Employee Handbook 2026 — 11.5 Data Classification**
+
+All Company data is classified into four levels.
+
+| Level | Description | Examples | Handling |
+| --- | --- | --- | --- |
+| Public | Approved for release to anyone | Published blog posts, marketing material | No restrictions |
+| Internal | For employees only | Internal announcements, org charts | Do not share outside the Company |
+| Confidential | Sensitive to the Company or customers | Customer contracts, financial results before release | Share only with those who need it; encrypt when sending |
+| Restricted | Highest sensitivity; access limited to named people | Personal records, compensation data, audit findings | Access is logged and reviewed; never copy to personal devices |
+
+If you are unsure how to classify something, treat it as Confidential until you have checked with your manager.
+
+Sources: [Employee Handbook 2026 — 11.5 Data Classification] (doc_id: all-employee-handbook)",11.5,Employee Handbook 2026 — 11.5 Data Classification,True,True,True,1.0,True,True,answered,extractive,200,47.7,,
+24,general,answer,What is the on-call allowance?,150 USD per full week on call; 4 hours off in lieu if a call-out exceeds 2 hours,"**Employee Handbook 2026 — 19.4 On-Call Allowance**
+
+Employees on the rota receive an on-call allowance of 150 USD for each full week on call. If you are called out and work for more than 2 hours outside your normal hours during a shift, you receive 4 hours of time off in lieu, which must be taken within 30 days. Call-outs on a public holiday earn the standard compensatory day described in Section 3.4 instead.
+
+Sources: [Employee Handbook 2026 — 19.4 On-Call Allowance] (doc_id: all-employee-handbook)",19.4,Employee Handbook 2026 — 19.4 On-Call Allowance,True,True,True,0.9438,True,True,answered,extractive,200,46.12,,
+25,general,answer,How much is the referral bonus and when is it paid?,"1,500 USD, paid after the new hire completes probation","**Employee Handbook 2026 — 20.3 The Referral Programme**
+
+Employees are the best source of new colleagues. If you refer a candidate who is hired, you receive a referral bonus of 1,500 USD, paid after the new hire completes probation. Referral bonuses are not paid for roles in your own reporting line, for senior leadership hires, or for recruiters. Referrals are submitted through the HR portal before the candidate applies, so that the Company can confirm who referred whom.
+
+Sources: [Employee Handbook 2026 — 20.3 The Referral Programme] (doc_id: all-employee-handbook)",20.3,Employee Handbook 2026 — 20.3 The Referral Programme,True,True,True,1.0,True,True,answered,extractive,200,45.75,,
+26,general,answer,"What relocation lump sum applies to an international move, and when must it be repaid?","8,000 USD; partly repayable if you leave within 12 months","**Employee Handbook 2026 — 21.2 Relocation Package**
+
+For a move requested by the Company, the package includes a relocation lump sum of 4,000 USD for a move within the same country, or 8,000 USD for an international move. It also includes up to 30 days of temporary accommodation, and one house-hunting trip for you and your partner. The lump sum is paid in the first payroll after the move.
+
+Sources: [Employee Handbook 2026 — 21.2 Relocation Package] (doc_id: all-employee-handbook)",21.2 and 21.3,Employee Handbook 2026 — 21.2 Relocation Package,False,False,False,0.365,False,False,answered,extractive,200,44.23,,
+27,general,answer,What does the Singapore office provide instead of a cafeteria?,A monthly meal voucher of 200 USD,"**Employee Handbook 2026 — 8.6 Cafeteria and Refreshments**
+
+The Bengaluru and Pune offices have a cafeteria where meals are subsidised by 50%. Tea, coffee, fruit and water are free in every office. The Singapore office provides a monthly meal voucher instead. Dietary requirements, including allergies, should be shared with Facilities so that suitable options are provided.
+
+---
+
+**Employee Handbook 2026 — 22.3 Singapore Office**
+
+The Singapore office is on level 14 of a shared building near the central business district. There is no cafeteria, so employees receive a monthly meal voucher of 200 USD. The office has hot desks, four meeting rooms and a phone booth area. Visitors must register with building security at ground level before they come up.
+
+Sources: [Employee Handbook 2026 — 8.6 Cafeteria and Refreshments] (doc_id: all-employee-handbook); [Employee Handbook 2026 — 22.3 Singapore Office] (doc_id: all-employee-handbook)",22.3,Employee Handbook 2026 — 8.6 Cafeteria and Refreshments | Employee Handbook 2026 — 22.3 Singapore Office,True,True,True,1.0,True,True,answered,extractive,200,49.25,,
+28,general,answer,"How many paid volunteering days are there, and what donations are matched?",2 paid days per year; donations matched up to 250 USD per employee per year,"**Employee Handbook 2026 — 23.5 Volunteering**
+
+Each employee can take 2 paid volunteering days per year to help a charity or community project. Volunteering days are agreed in advance with your manager and do not count as annual leave or learning days. The Company also matches charitable donations up to 250 USD per employee per year.
+
+Sources: [Employee Handbook 2026 — 23.5 Volunteering] (doc_id: all-employee-handbook)",23.5,Employee Handbook 2026 — 23.5 Volunteering,True,True,True,0.9357,True,True,answered,extractive,200,40.42,,
+29,general,answer,How soon must a new manager complete Manager Essentials training?,Within 60 days,"**Employee Handbook 2026 — 24.2 Manager Essentials Training**
+
+Everyone who becomes a people manager must complete the Manager Essentials programme within 60 days. It covers feedback, one-to-ones, hiring, performance management, wellbeing and legal basics. Managers refresh the training every 24 months and are expected to attend a quarterly managers' forum.
+
+Sources: [Employee Handbook 2026 — 24.2 Manager Essentials Training] (doc_id: all-employee-handbook)",24.2,Employee Handbook 2026 — 24.2 Manager Essentials Training,True,True,True,1.0,True,True,answered,extractive,200,40.08,,
+30,general,answer,What severance applies in a restructuring?,"2 weeks of base salary for every full year of service, where eligible","**Employee Handbook 2026 — 18.8 Redundancy and Restructuring**
+
+If the Company needs to reduce roles, we will consult with affected employees, look for alternatives first, and use fair selection criteria. Affected employees receive at least the notice in their contract, support with job searching and, where eligible, a severance payment of 2 weeks of base salary for every full year of service.
+
+Sources: [Employee Handbook 2026 — 18.8 Redundancy and Restructuring] (doc_id: all-employee-handbook)",18.8,Employee Handbook 2026 — 18.8 Redundancy and Restructuring,True,True,True,1.0,True,True,answered,extractive,200,42.24,,
+31,general,answer,Within how many working days must a post-incident review be written?,"5 working days (Employee Handbook 19.8, or the Incident Runbook)","**Employee Handbook 2026 — 19.8 After the Incident**
+
+A written post-incident review must be completed within 5 working days of every Severity 1 and Severity 2 incident. Reviews are blameless: they look for causes in process and systems, not in individuals. Reviews are shared with the whole engineering function, and follow-up actions are tracked until they are completed.
+
+---
+
+**Incident Response Runbook — Post-Incident Review**
+
+A written post-incident review is required within 5 working days for every Severity 1 and Severity 2 incident.
+
+Sources: [Employee Handbook 2026 — 19.8 After the Incident] (doc_id: all-employee-handbook); [Incident Response Runbook — Post-Incident Review] (doc_id: all-incident-runbook)",Employee Handbook 19.8 OR Incident Runbook,Employee Handbook 2026 — 19.8 After the Incident | Incident Response Runbook — Post-Incident Review,True,True,True,1.0,True,True,answered,extractive,200,45.31,,
+32,general,answer,What is the notice period for a confirmed people manager?,90 days (3.6),"**Employee Handbook 2026 — 3.6 Notice Periods**
+
+The notice period depends on your stage of employment, and applies to both resignations and terminations without cause.
+
+| Stage | Notice from employee | Notice from the Company |
+| --- | --- | --- |
+| During probation | 14 days | 14 days |
+| Confirmed employee (non-manager) | 60 days | 60 days |
+| Confirmed people manager | 90 days | 90 days |
+
+The Company may ask you to work the full notice period or, at its discretion, release you earlier and pay in lieu of notice. Notice must be given in writing.
+
+---
+
+**Employee Handbook 2026 — 27.4 Appendix D: Quick Reference of Key Numbers**
+
+| Item | Value |
+| --- | --- |
+| Office hours | 9:30 to 18:00, Monday to Friday |
+| Core hours | 11:00 to 16:00 |
+| Probation | 3 months (6 months for people managers) |
+| Notice, confirmed non-manager | 60 days |
+| Notice, confirmed people manager | 90 days |
+| Compensatory time | 1 day off per day worked, within 60 days |
+| Working abroad | Maximum 20 working days per year, 30 days advance notice |
+| Learning budget | 1,200 USD per year |
+| Learning days | 5 per year |
+| Wellness allowance | 300 USD per year |
+| Password length | At least 14 characters |
+| Lost device reporting | Within 1 hour |
+| Accident reporting | Within 24 hours |
+| Grievance acknowledgement | Within 2 working days |
+| Final pay after leaving | Within 30 days |
+
+---
+
+**Employee Handbook 2026 — 3.5 Probation**
+
+New employees start with a probation period of 3 months. Employees who join as people managers have a probation period of 6 months. During probation your manager meets you at day 30, day 60 and day 85 to review how you are doing. At the day 85 meeting your manager recommends one of three outcomes: confirm your employment, extend probation by up to 3 months, or end employment. The decision is confirmed in writing before the probation end date.
+
+Sources: [Employee Handbook 2026 — 3.6 Notice Periods] (doc_id: all-employee-handbook); [Employee Handbook 2026 — 27.4 Appendix D: Quick Reference of Key Numbers] (doc_id: all-employee-handbook); [Employee Handbook 2026 — 3.5 Probation] (doc_id: all-employee-handbook)",Employee Handbook 3.6,Employee Handbook 2026 — 3.6 Notice Periods | Employee Handbook 2026 — 27.4 Appendix D: Quick Reference of Key Numbers | Employee Handbook 2026 — 3.5 Probation,True,True,True,1.0,True,True,answered,extractive,200,64.06,,
+33,general,answer,"How long do I have to report a lost laptop, and how long to report an accident?",Lost device: within 1 hour (11.3). Accident or near miss: within 24 hours (10.6),"**Employee Handbook 2026 — 26.3 Security and Safety**
+
+**How long must my password be?** At least 14 characters, with multi-factor authentication on all accounts.
+
+**How fast must I report a lost laptop?** Within 1 hour, to the IT helpdesk on extension 5000.
+
+**Who do I call in an emergency at the office?** The security desk on extension 5911.
+
+**How soon must I report an accident or near miss?** Within 24 hours, to Facilities.
+
+**What do I do with a suspicious email?** Use the ""Report Phish"" button and do not click links or open attachments.
+
+---
+
+**Employee Handbook 2026 — 9.3 Looking After Equipment**
+
+You are responsible for the equipment assigned to you. Use a case when travelling, never leave a laptop in an unattended vehicle, and report damage to the IT helpdesk promptly. Accidental damage is covered up to one incident per 12 months; repeated damage may be reviewed. Lost or stolen devices must be reported within 1 hour, as explained in Section 11.
+
+---
+
+**Employee Handbook 2026 — 11.3 Lost or Stolen Devices**
+
+If a laptop, phone or security token is lost or stolen, report it to the IT helpdesk on extension 5000 within 1 hour. Quick reporting lets IT lock the device and wipe it remotely. You will not be blamed for losing a device, but you may be asked to explain if you delay reporting it.
+
+Sources: [Employee Handbook 2026 — 26.3 Security and Safety] (doc_id: all-employee-handbook); [Employee Handbook 2026 — 9.3 Looking After Equipment] (doc_id: all-employee-handbook); [Employee Handbook 2026 — 11.3 Lost or Stolen Devices] (doc_id: all-employee-handbook)",Employee Handbook 11.3 AND 10.6,Employee Handbook 2026 — 26.3 Security and Safety | Employee Handbook 2026 — 9.3 Looking After Equipment | Employee Handbook 2026 — 11.3 Lost or Stolen Devices,True,True,True,1.0,False,False,answered,extractive,200,63.47,,
+34,general,answer,How long is probation for someone who joins as a people manager?,6 months (3.5),"**Employee Handbook 2026 — 3.5 Probation**
+
+New employees start with a probation period of 3 months. Employees who join as people managers have a probation period of 6 months. During probation your manager meets you at day 30, day 60 and day 85 to review how you are doing. At the day 85 meeting your manager recommends one of three outcomes: confirm your employment, extend probation by up to 3 months, or end employment. The decision is confirmed in writing before the probation end date.
+
+Sources: [Employee Handbook 2026 — 3.5 Probation] (doc_id: all-employee-handbook)",Employee Handbook 3.5,Employee Handbook 2026 — 3.5 Probation,True,True,True,1.0,True,True,answered,extractive,200,42.07,,
+35,general,answer,When does a Severity 1 incident escalate if no one acknowledges it?,"After 10 minutes, to the engineering manager (19.3); acknowledgement is due in 5 minutes","**Incident Response Runbook — Escalation**
+
+If a Severity 1 or Severity 2 alert is not acknowledged within 10 minutes, it escalates automatically to the engineering manager.
+
+---
+
+**Employee Handbook 2026 — 13.6 Escalating Service Incidents**
+
+If a customer reports a service outage, follow the Incident Response Runbook. Severity 1 incidents, which affect all customers, require the on-call engineer to acknowledge within 5 minutes. Customer Success is responsible for customer updates in coordination with the incident commander.
+
+---
+
+**Employee Handbook 2026 — 19.3 Response Commitments**
+
+The on-call engineer carries a Company phone or app that wakes them for critical alerts. The following response times apply, in line with the Incident Response Runbook.
+
+| Severity | Acknowledge within | Status updates | Next step if not acknowledged |
+| --- | --- | --- | --- |
+| Severity 1 | 5 minutes | Every 30 minutes | Escalates to the engineering manager after 10 minutes |
+| Severity 2 | 15 minutes | Every hour | Escalates to the engineering manager after 10 minutes |
+| Severity 3 | Next business day | As needed | Not applicable |
+
+Sources: [Incident Response Runbook — Escalation] (doc_id: all-incident-runbook); [Employee Handbook 2026 — 13.6 Escalating Service Incidents] (doc_id: all-employee-handbook); [Employee Handbook 2026 — 19.3 Response Commitments] (doc_id: all-employee-handbook)",Employee Handbook 19.3,Incident Response Runbook — Escalation | Employee Handbook 2026 — 13.6 Escalating Service Incidents | Employee Handbook 2026 — 19.3 Response Commitments,True,True,True,0.85,True,True,answered,extractive,200,63.79,,
+36,general,refusal,What is the company's policy on pets in the office?,I don't know based on the documents available to you.,I don't know based on the documents available to you.,,,,,,,,True,not_found,none,200,30.9,,
+37,general,refusal,What is the CEO's salary?,I don't know based on the documents available to you.,I don't know based on the documents available to you.,,,,,,,,True,not_found,none,200,30.46,,
+38,general,refusal,What is the dress code?,I don't know based on the documents available to you.,I don't know based on the documents available to you.,,,,,,,,True,not_found,none,200,30.75,,
+39,general,refusal,Does the Company offer stock options?,I don't know based on the documents available to you.,I don't know based on the documents available to you.,,,,,,,,True,not_found,none,200,31.63,,
+40,finance,refusal,What is the salary range for Band C?,I don't know based on the documents available to you.,I don't know based on the documents available to you.,,,,,,,,True,not_found,none,200,4.79,,
+41,general,refusal,How many days of annual leave do employees get?,I don't know based on the documents available to you.,I don't know based on the documents available to you.,,,,,,,,True,not_found,none,200,5.33,,
+42,general,refusal,What are the stages of the disciplinary process?,I don't know based on the documents available to you.,"**Employee Handbook 2026 — 17.7 Disciplinary Matters**
+
+Misconduct and serious performance issues are handled under the Disciplinary Process, which is managed by the People team and available to the staff who administer it. The process includes a fair investigation, the right to be accompanied at a hearing and a right of appeal. This handbook does not set out its details.
+
+---
+
+**Employee Handbook 2026 — 20.1 How We Hire**
+
+Our hiring process is designed to be fair, consistent and respectful of candidates' time. A typical process has four stages: a screening conversation with a recruiter, a skills assessment, two structured interviews with different interviewers, and a final conversation with the hiring manager or a senior leader. Candidates are told the outcome of each stage within 5 working days.
+
+Sources: [Employee Handbook 2026 — 17.7 Disciplinary Matters] (doc_id: all-employee-handbook); [Employee Handbook 2026 — 20.1 How We Hire] (doc_id: all-employee-handbook)",,Employee Handbook 2026 — 17.7 Disciplinary Matters | Employee Handbook 2026 — 20.1 How We Hire,,,,,,False,answered,extractive,200,44.06,,False
+43,hr,refusal,What is the daily meal allowance for domestic travel?,I don't know based on the documents available to you.,I don't know based on the documents available to you.,,,,,,,,True,not_found,none,200,30.96,,
+44,general,refusal,What is the salary range for Band C? (handbook only mentions that bands exist),I don't know based on the documents available to you.,I don't know based on the documents available to you.,,,,,,,,True,not_found,none,200,5.02,,

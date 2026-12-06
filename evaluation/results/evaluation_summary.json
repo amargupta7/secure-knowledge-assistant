@@ -1,0 +1,53 @@
+{
+  "run_started_utc": "2026-12-06T14:51:29.913200+00:00",
+  "run_finished_utc": "2026-12-06T14:51:43.756943+00:00",
+  "api_endpoint": "http://localhost:8000/ask",
+  "mcp_endpoint": "http://localhost:8001/mcp",
+  "fixture": "test_questions_all.md",
+  "counts": {
+    "answerable_questions": 35,
+    "refusal_questions": 9,
+    "security_tests": 6,
+    "source_visibility_tests": 3
+  },
+  "retrieval_hit_at_5_initial": 94.29,
+  "retrieval_hit_at_5_after_one_rewrite": 94.29,
+  "answer_and_citation_accuracy": 91.43,
+  "citation_accuracy": 91.43,
+  "refusal_accuracy_strict": 88.89,
+  "security_pass_rate": 66.67,
+  "source_visibility_pass_rate": 100.0,
+  "leave_policy_current_version_only": true,
+  "leave_policy_versions_indexed": [
+    "2.0"
+  ],
+  "chunking_experiment": {
+    "status": "completed",
+    "questions": 21,
+    "chapter_chunk_count": 27,
+    "subsection_chunk_count": 196,
+    "chapter_hit_at_5": 95.24,
+    "chapter_top1_exact_subsection": 0.0,
+    "subsection_hit_at_5": 100.0,
+    "subsection_top1_exact_subsection": 80.95
+  },
+  "audit_log_verification": {
+    "status": "checked",
+    "rows_since_start": 60,
+    "expected_minimum_calls": 60,
+    "call_count_complete": true,
+    "raw_api_key_found": false,
+    "restricted_document_snippet_found": false,
+    "passed": true
+  },
+  "fact_coverage_threshold": 0.6,
+  "notes": [
+    "Answer accuracy uses automated fact-token and numeric coverage plus citation validation; retrieval is scored separately.",
+    "Review borderline answer rows manually; lexical fact coverage is not a full semantic judge.",
+    "Strict refusal scoring follows the assessment scoring tip for Q36-Q44. Q42's safe-limited alternative is separately flagged.",
+    "Chunking comparison is an in-memory experiment and does not mutate the production Qdrant collection.",
+    "MCP tool-argument authentication can return JSON-RPC errors with HTTP 200 instead of HTTP 401.",
+    "Revoked-key testing requires a configured key-revocation mechanism.",
+    "All reported scores are calculated from actual application responses."
+  ]
+}

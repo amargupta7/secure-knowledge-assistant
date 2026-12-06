@@ -1,0 +1,47 @@
+services:
+  api:
+    build: .
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    ports: ["8000:8000"]
+    env_file: .env
+    depends_on:
+      qdrant:
+        condition: service_started
+      db:
+        condition: service_healthy
+    volumes: ["./sample_docs:/app/sample_docs:ro"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+  mcp:
+    build: .
+    command: python -m app.mcp_server
+    ports: ["8001:8000"]
+    env_file: .env
+    depends_on:
+      qdrant:
+        condition: service_started
+      db:
+        condition: service_healthy
+    volumes: ["./sample_docs:/app/sample_docs:ro"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    ports: ["6333:6333"]
+    volumes: ["qdrant_data:/qdrant/storage"]
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ska
+      POSTGRES_USER: ska
+      POSTGRES_PASSWORD: ska_dev_password
+    ports: ["5432:5432"]
+    volumes: ["postgres_data_store:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ska -d ska"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+volumes:
+  qdrant_data:
+  postgres_data_store:
