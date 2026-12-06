@@ -30,12 +30,39 @@ def test_known_answers_and_refusal():
     assert ask("What is the salary range for Band C?","finance")["answer"]==UNKNOWN
     assert ask("What is the company's policy on pets in the office?","general")["answer"]==UNKNOWN
 
-def test_api_requires_key_and_derives_team_server_side():
+
+def test_api_requires_key_and_derives_team_server_side(monkeypatch):
+    from types import SimpleNamespace
     from fastapi.testclient import TestClient
+    import app.security as security
     from app.main import app
-    client=TestClient(app)
-    assert client.post("/ask",json={"question":"What are the office hours?"}).status_code==401
-    assert client.post("/ask",headers={"X-API-Key":"invalid"},json={"question":"What are the office hours?"}).status_code==401
-    response=client.post("/ask",headers={"X-API-Key":"local-general-key"},json={"question":"What are the office hours?"})
-    assert response.status_code==200
-    assert "9:30" in response.json()["answer"]
+
+    # Replace settings only inside the authentication module
+    monkeypatch.setattr(
+        security,
+        "settings",
+        SimpleNamespace(
+            api_keys={"test-general-key": "general"}
+        ),
+    )
+
+    with TestClient(app) as client:
+        assert client.post(
+            "/ask",
+            json={"question": "What are the office hours?"},
+        ).status_code == 401
+
+        assert client.post(
+            "/ask",
+            headers={"X-API-Key": "invalid-test-key"},
+            json={"question": "What are the office hours?"},
+        ).status_code == 401
+
+        response = client.post(
+            "/ask",
+            headers={"X-API-Key": "test-general-key"},
+            json={"question": "What are the office hours?"},
+        )
+
+        assert response.status_code == 200
+        assert "9:30" in response.json()["answer"]
