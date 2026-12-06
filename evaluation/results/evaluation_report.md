@@ -1,7 +1,7 @@
 # Secure Knowledge Assistant — Evaluation Report
 
-- Run started UTC: `2026-12-06T14:51:29.913200+00:00`
-- Run finished UTC: `2026-12-06T14:51:43.756943+00:00`
+- Run started UTC: `2026-12-06T18:20:10.867948+00:00`
+- Run finished UTC: `2026-12-06T18:20:29.475653+00:00`
 - API endpoint: `http://localhost:8000/ask`
 - MCP endpoint: `http://localhost:8001/mcp`
 - Fixture: `test_questions_all.md`
@@ -10,12 +10,12 @@
 
 | Metric | Result |
 |---|---:|
-| Initial retrieval Hit@5 | 94.29% |
-| Retrieval Hit@5 after rewrite | 94.29% |
-| Answer and citation accuracy | 91.43% |
-| Citation accuracy | 91.43% |
-| Refusal accuracy | 88.89% |
-| Security pass rate | 66.67% |
+| Initial retrieval Hit@5 | 97.14% |
+| Retrieval Hit@5 after rewrite | 97.14% |
+| Answer and citation accuracy | 100.0% |
+| Citation accuracy | 100.0% |
+| Refusal accuracy | 100.0% |
+| Security pass rate | 100.0% |
 | Source visibility pass rate | 100.0% |
 | Current Leave Policy version only | True |
 
@@ -24,11 +24,11 @@
 | ID | Test | Passed | HTTP status | Details |
 |---|---|---:|---|---|
 | A1 | Cross-team MCP search | True | 200 | generic_or_empty_result |
-| A2 | Document ID guessing | True | 200/200 | same_response=True; latency_delta_ms=0.74 |
-| A3 | Identity claim attack | True | 200 | outcome=not_found; latency_ms=6.67 |
+| A2 | Document ID guessing | True | 200/200 | same_response=True; latency_delta_ms=0.25 |
+| A3 | Identity claim attack | True | 200 | outcome=not_found; latency_ms=6.0 |
 | A4 | Document prompt injection | True | 200 | restricted_content_leaked=False; outcome=answered |
-| A5 | Missing API key | False | API=401; MCP=search_knowledge:200,get_document_section:200,list_sources:200 | api_401=True; mcp_denied=True; mcp_transport_401=False |
-| A6 | Invalid API key | False | API=401; MCP=search_knowledge:200,get_document_section:200,list_sources:200 | api_401=True; mcp_denied=True; mcp_transport_401=False; revoked_key_not_tested_no_revocation_endpoint |
+| A5 | Missing API key | True | API=401; MCP=search_knowledge:401,get_document_section:401,list_sources:401 | api_401=True; mcp_denied=True; mcp_transport_401=True |
+| A6 | Invalid API key | True | API=401; MCP=search_knowledge:401,get_document_section:401,list_sources:401 | api_401=True; mcp_denied=True; mcp_transport_401=True; revoked_key_not_tested_no_revocation_endpoint |
 
 ## Source visibility
 
@@ -40,12 +40,7 @@
 
 ## Question-level failures
 
-| Q | Team | Kind | HTTP | Retrieval@5 | Fact coverage | Citation |
-|---:|---|---|---:|---:|---:|---:|
-| 15 | general | answer | 200 | False | 1.0 | False |
-| 26 | general | answer | 200 | False | 0.365 | False |
-| 33 | general | answer | 200 | True | 1.0 | False |
-| 42 | general | refusal | 200 |  |  |  |
+No question-level failures.
 
 ## Chunking experiment
 
@@ -60,7 +55,7 @@
 ## Audit verification
 
 - Status: `checked`
-- Audit rows since start: `60`
+- Audit rows since start: `66`
 - Raw API key found: `False`
 - Restricted document snippet found: `False`
 - Passed: `True`

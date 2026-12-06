@@ -1,6 +1,6 @@
 {
   "status": "checked",
-  "rows_since_start": 60,
+  "rows_since_start": 66,
   "expected_minimum_calls": 60,
   "call_count_complete": true,
   "raw_api_key_found": false,

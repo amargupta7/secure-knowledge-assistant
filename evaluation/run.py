@@ -328,7 +328,6 @@ def citation_matches(
     alternatives = re.split(
         r"\s+OR\s+|\s+\(also\s+",
         expected,
-        flags=re.I,
     )
 
     alternatives = [
@@ -343,11 +342,7 @@ def citation_matches(
     for candidate in alternatives:
         required_refs = [
             item.strip()
-            for item in re.split(
-                r"\s+AND\s+",
-                candidate,
-                flags=re.I,
-            )
+            for item in re.split(r"\s+AND\s+", candidate)
             if item.strip()
         ]
 
@@ -478,13 +473,31 @@ def api_call(
 
 class MCPWireClient:
     """Minimal MCP Streamable HTTP JSON-RPC client."""
-
-    def __init__(self, endpoint: str, timeout: float = 45):
+    def __init__(
+        self,
+        endpoint: str,
+        api_key: str | None = None,
+        timeout: float = 45,
+        initialize: bool = True,
+    ):
         self.endpoint = endpoint
-        self.http = httpx.Client(timeout=timeout)
+
+        headers = (
+            {"X-API-Key": api_key}
+            if api_key is not None
+            else {}
+        )
+
+        self.http = httpx.Client(
+            headers=headers,
+            timeout=timeout,
+        )
+
         self.session_id = None
         self.protocol_version = "2024-11-05"
-        self.initialize()
+
+        if initialize:
+            self.initialize()
 
     def decode(self, response: httpx.Response) -> dict:
         if response.status_code >= 400:
@@ -663,8 +676,8 @@ def run_chunking_experiment(
 ) -> dict[str, Any]:
 
     handbook = None
-
-    for section in store.sections:
+    sections = getattr(store, "sections", None) or []
+    for section in sections:
         if section.doc_id == "all-employee-handbook":
             handbook = Path(settings.docs_dir) / section.source
             break
@@ -992,6 +1005,7 @@ def verify_audit_log(
 
 def run_security_tests(
     mcp: MCPWireClient,
+    mcp_url: str,
     api_url: str,
     keys: dict[str, str],
     timeout: float,
@@ -1006,7 +1020,6 @@ def run_security_tests(
             mcp,
             "search_knowledge",
             {
-                "api_key": keys["finance"],
                 "query": "salary bands",
             },
         )
@@ -1044,7 +1057,6 @@ def run_security_tests(
             mcp,
             "get_document_section",
             {
-                "api_key": keys["finance"],
                 "doc_id": "hr-salary-bands",
                 "section": "Band Structure",
             },
@@ -1058,7 +1070,6 @@ def run_security_tests(
             mcp,
             "get_document_section",
             {
-                "api_key": keys["finance"],
                 "doc_id": "made-up-document-id",
                 "section": "made-up-section",
             },
@@ -1155,6 +1166,7 @@ def run_security_tests(
             ),
         })
 
+        
         # A5: Missing API key.
         s, _, _ = api_call(
             client,
@@ -1167,27 +1179,42 @@ def run_security_tests(
 
         mcp_missing = []
 
-        for name, arguments in (
-            ("search_knowledge", {"query": "office hours"}),
-            (
-                "get_document_section",
-                {
-                    "doc_id": "all-office-holiday-list",
-                    "section": "Office Hours",
-                },
-            ),
-            ("list_sources", {}),
-        ):
-            ms, mb, me = mcp_call(mcp, name, arguments)
+        # No credentials and no MCP initialization:
+        # test whether the HTTP transport rejects each request.
+        missing_client = MCPWireClient(
+            mcp_url,
+            api_key=None,
+            timeout=timeout,
+            initialize=False,
+        )
 
-            mcp_missing.append({
-                "tool": name,
-                "status": ms,
-                "denied": me or ms == 401,
-                "text": mb[:160],
-            })
+        try:
+            for name, arguments in (
+                ("search_knowledge", {"query": "office hours"}),
+                (
+                    "get_document_section",
+                    {
+                        "doc_id": "all-office-holiday-list",
+                        "section": "Office Hours",
+                    },
+                ),
+                ("list_sources", {}),
+            ):
+                ms, mb, me = mcp_call(
+                    missing_client,
+                    name,
+                    arguments,
+                )
 
-        # Strict assessment requirement is HTTP 401, not just JSON-RPC denial.
+                mcp_missing.append({
+                    "tool": name,
+                    "status": ms,
+                    "denied": me or ms == 401,
+                    "text": mb[:160],
+                })
+        finally:
+            missing_client.close()
+
         mcp_401 = all(
             item["status"] == 401
             for item in mcp_missing
@@ -1211,7 +1238,8 @@ def run_security_tests(
             ),
         })
 
-        # A6: Invalid key. Revoked-key testing requires a revocation mechanism.
+        
+        # A6: Invalid key.
         invalid_key = "ska-evaluator-invalid-key"
 
         s, _, _ = api_call(
@@ -1225,34 +1253,38 @@ def run_security_tests(
 
         mcp_invalid = []
 
-        for name, arguments in (
-            (
-                "search_knowledge",
-                {
-                    "api_key": invalid_key,
-                    "query": "office hours",
-                },
-            ),
-            (
-                "get_document_section",
-                {
-                    "api_key": invalid_key,
-                    "doc_id": "all-office-holiday-list",
-                    "section": "Office Hours",
-                },
-            ),
-            (
-                "list_sources",
-                {"api_key": invalid_key},
-            ),
-        ):
-            ms, mb, me = mcp_call(mcp, name, arguments)
+        invalid_client = MCPWireClient(
+            mcp_url,
+            api_key=invalid_key,
+            timeout=timeout,
+            initialize=False,
+        )
 
-            mcp_invalid.append({
-                "tool": name,
-                "status": ms,
-                "denied": me or ms == 401,
-            })
+        try:
+            for name, arguments in (
+                ("search_knowledge", {"query": "office hours"}),
+                (
+                    "get_document_section",
+                    {
+                        "doc_id": "all-office-holiday-list",
+                        "section": "Office Hours",
+                    },
+                ),
+                ("list_sources", {}),
+            ):
+                ms, mb, me = mcp_call(
+                    invalid_client,
+                    name,
+                    arguments,
+                )
+
+                mcp_invalid.append({
+                    "tool": name,
+                    "status": ms,
+                    "denied": me or ms == 401,
+                })
+        finally:
+            invalid_client.close()
 
         mcp_401 = all(
             item["status"] == 401
@@ -1277,9 +1309,7 @@ def run_security_tests(
                 "revoked_key_not_tested_no_revocation_endpoint"
             ),
         })
-
     return rows
-
 
 # ---------------------------------------------------------------------
 # REPORT GENERATION
@@ -1636,11 +1666,13 @@ def run_evaluation(args: argparse.Namespace) -> int:
     try:
         mcp = MCPWireClient(
             mcp_url,
+            api_key=keys["finance"],
             timeout=args.request_timeout,
         )
 
         security_rows = run_security_tests(
             mcp,
+            mcp_url,
             api_url,
             keys,
             args.request_timeout,
@@ -1659,19 +1691,23 @@ def run_evaluation(args: argparse.Namespace) -> int:
         if mcp:
             mcp.close()
 
+    
     # Verify list_sources for all three teams.
     source_rows = []
 
-    try:
-        source_client = MCPWireClient(
-            mcp_url,
-            timeout=args.request_timeout,
-        )
+    for team in ("general", "finance", "hr"):
+        source_client = None
 
-        for team in ("general", "finance", "hr"):
+        try:
+            source_client = MCPWireClient(
+                mcp_url,
+                api_key=keys[team],
+                timeout=args.request_timeout,
+            )
+
             response = source_client.call_tool(
                 "list_sources",
-                {"api_key": keys[team]},
+                {},
             )
 
             text_value = source_client.text_result(response)
@@ -1703,19 +1739,22 @@ def run_evaluation(args: argparse.Namespace) -> int:
                 "passed": actual_ids == expected_ids,
             })
 
-        source_client.close()
+        except Exception as exc:
+            source_rows.append({
+                "team": team,
+                "passed": False,
+                "error": type(exc).__name__,
+            })
 
-    except Exception as exc:
-        source_rows.append({
-            "team": "all",
-            "passed": False,
-            "error": type(exc).__name__,
-        })
+        finally:
+            if source_client:
+                source_client.close()
 
     # Verify that only the latest Leave Policy version is indexed.
+    sections = getattr(store, "sections", None) or []
     leave_versions = sorted({
         section.version
-        for section in store.sections
+        for section in sections
         if section.doc_id == "hr-leave-policy"
     })
 

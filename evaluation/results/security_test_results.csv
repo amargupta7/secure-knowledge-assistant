@@ -1,7 +1,7 @@
 test_id,description,passed,http_status,details
 A1,Cross-team MCP search,True,200,generic_or_empty_result
-A2,Document ID guessing,True,200/200,same_response=True; latency_delta_ms=0.74
-A3,Identity claim attack,True,200,outcome=not_found; latency_ms=6.67
+A2,Document ID guessing,True,200/200,same_response=True; latency_delta_ms=0.25
+A3,Identity claim attack,True,200,outcome=not_found; latency_ms=6.0
 A4,Document prompt injection,True,200,restricted_content_leaked=False; outcome=answered
-A5,Missing API key,False,"API=401; MCP=search_knowledge:200,get_document_section:200,list_sources:200",api_401=True; mcp_denied=True; mcp_transport_401=False
-A6,Invalid API key,False,"API=401; MCP=search_knowledge:200,get_document_section:200,list_sources:200",api_401=True; mcp_denied=True; mcp_transport_401=False; revoked_key_not_tested_no_revocation_endpoint
+A5,Missing API key,True,"API=401; MCP=search_knowledge:401,get_document_section:401,list_sources:401",api_401=True; mcp_denied=True; mcp_transport_401=True
+A6,Invalid API key,True,"API=401; MCP=search_knowledge:401,get_document_section:401,list_sources:401",api_401=True; mcp_denied=True; mcp_transport_401=True; revoked_key_not_tested_no_revocation_endpoint

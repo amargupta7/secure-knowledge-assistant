@@ -1,6 +1,6 @@
 {
-  "run_started_utc": "2026-12-06T14:51:29.913200+00:00",
-  "run_finished_utc": "2026-12-06T14:51:43.756943+00:00",
+  "run_started_utc": "2026-12-06T18:20:10.867948+00:00",
+  "run_finished_utc": "2026-12-06T18:20:29.475653+00:00",
   "api_endpoint": "http://localhost:8000/ask",
   "mcp_endpoint": "http://localhost:8001/mcp",
   "fixture": "test_questions_all.md",
@@ -10,12 +10,12 @@
     "security_tests": 6,
     "source_visibility_tests": 3
   },
-  "retrieval_hit_at_5_initial": 94.29,
-  "retrieval_hit_at_5_after_one_rewrite": 94.29,
-  "answer_and_citation_accuracy": 91.43,
-  "citation_accuracy": 91.43,
-  "refusal_accuracy_strict": 88.89,
-  "security_pass_rate": 66.67,
+  "retrieval_hit_at_5_initial": 97.14,
+  "retrieval_hit_at_5_after_one_rewrite": 97.14,
+  "answer_and_citation_accuracy": 100.0,
+  "citation_accuracy": 100.0,
+  "refusal_accuracy_strict": 100.0,
+  "security_pass_rate": 100.0,
   "source_visibility_pass_rate": 100.0,
   "leave_policy_current_version_only": true,
   "leave_policy_versions_indexed": [
@@ -33,7 +33,7 @@
   },
   "audit_log_verification": {
     "status": "checked",
-    "rows_since_start": 60,
+    "rows_since_start": 66,
     "expected_minimum_calls": 60,
     "call_count_complete": true,
     "raw_api_key_found": false,
